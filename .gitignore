@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+css/main.css
+package-lock.json

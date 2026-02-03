@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply antialiased text-charcoal-900 bg-cream-50 selection:bg-taupe-200 selection:text-charcoal-900 transition-colors duration-300;
+  }
+
+  /* Dark Mode Overrides */
+  .dark body {
+    @apply bg-charcoal-900 text-cream-50 selection:bg-charcoal-700 selection:text-cream-50;
+  }
+}
+
+@layer utilities {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Aura-style dark map filter */
+  .dark-map-filter {
+      filter: grayscale(100%) invert(100%) contrast(90%) brightness(95%);
+      mix-blend-mode: luminosity;
+  }
+}
+
+/* Custom Component Classes from Designs */
+.tech-card {
+    @apply bg-white dark:bg-charcoal-800 rounded-2xl p-6 flex flex-col items-center gap-3 border border-stone-200 dark:border-charcoal-700 transition-all duration-300 hover:shadow-lg hover:shadow-stone-200/50 dark:hover:shadow-black/30 hover:-translate-y-1;
+}
+
+.tech-icon-wrapper {
+    @apply relative w-20 h-20 rounded-xl overflow-hidden transition-transform duration-300 group-hover:scale-110 p-4 bg-stone-50 dark:bg-charcoal-700;
+}
+
+.tech-icon {
+    @apply w-full h-full object-contain;
+}
+
+.tech-icon-bg {
+    @apply transition-all duration-300;
+    filter: grayscale(100%) opacity(0.6);
+}
+
+.tech-card:hover .tech-icon-bg {
+    filter: grayscale(0%) opacity(1);
+}
+
+.tech-name {
+    @apply text-sm font-medium text-charcoal-700 dark:text-charcoal-200 transition-colors duration-300 group-hover:text-charcoal-900 dark:group-hover:text-white;
+}
